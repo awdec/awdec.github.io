@@ -1,14 +1,27 @@
 {
   "name": "awdec-home",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.8",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "node scripts/build.ts",
     "build:pages": "node scripts/build.ts --pages",
     "dev": "node scripts/dev.ts",
+    "check": "tsc --noEmit --allowImportingTsExtensions --module nodenext --target es2022 --strict --skipLibCheck --types node scripts/dev.ts src/reader.ts tests/page.test.ts",
     "test": "node --test tests/*.test.ts",
-    "test:browser": "node tests/preview.mjs"
+    "test:browser": "node tests/preview.mjs",
+    "test:dev": "node tests/dev.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "^15.3.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
   }
 }

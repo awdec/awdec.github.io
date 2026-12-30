@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .astro/
-/index.html
+/images/
+/*.html
+/.build-*.json
 .env
 .env.*
 !.env.example

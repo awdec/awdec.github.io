@@ -2,36 +2,33 @@
 
 [访问主页](https://awdec.github.io/)
 
-v0.1 是可离线运行的双主题首页。首次克隆后运行 `npm run build`，再用现代浏览器打开根目录的 `index.html`。所有样式、几何图形和交互脚本均已内嵌，只有主动点击 GitHub 链接时才会访问外部页面。
+使用 Node.js 24，首次运行先执行 `npm ci`，然后运行 `npm run dev`。打开 [本地预览](http://127.0.0.1:4321/)，保存后自动刷新，构建失败时浏览器会显示错误。离线分享请复制构建后的整个 `dist/` 目录。
 
-右上角的月亮与太阳按钮切换 Scholar 和 Algorithm。初次使用跟随系统外观，之后优先使用手动选择。点击 EN 或「中」切换语言。点击项目或竞赛条目查看详情，按 Esc 退出。粒子图支持鼠标轻微转动和暂停，开启系统减少动态效果后使用静止视图。
+右上角的月亮与太阳按钮切换 Scholar 和 Algorithm。初次使用跟随系统外观，之后优先使用手动选择。点击 EN 或「中」切换语言。顶部导航直接打开项目或竞赛页面。首页项目条目直接打开详情。
 
 ## 本地开发
 
-构建和单元测试使用 Node.js 24.22.1 验证，无需安装第三方依赖。运行时可能出现 Node 内置 TypeScript 类型擦除 API 的实验性提示。
+构建和单元测试使用 Node.js 24.22.1 验证。运行时可能出现 Node 内置 TypeScript 类型擦除 API 的实验性提示。
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm run build` | 生成可直接打开的单文件首页 |
-| `npm run build:pages` | 将 GitHub Pages 版本生成到 `dist/index.html` |
-| `npm run dev` | 启动本地开发服务，默认 http://127.0.0.1:4321/ ，监听 src 目录，修改后刷新浏览器 |
-| `npm test` | 验证几何闭合、线稿路径和双语资料 |
+| `npm run build` | 在根目录生成全部 HTML 和 images/ |
+| `npm run build:pages` | 将 GitHub Pages 版本生成到 `dist/` |
+| `npm run dev` | 启动本地开发服务，默认 http://127.0.0.1:4321/ ，监听 content 和 src 目录并自动刷新 |
+| `npm run test:dev` | 在临时副本中使用 Playwright 与 Chrome 测试保存、报错和自动恢复 |
+| `npm test` | 检查首页链接、Markdown 渲染、双语回退和项目增删 |
 | `npm run test:browser` | 使用已安装的 Playwright 与 Chrome 测试已构建页面，并刷新 docs/preview 下的截图 |
 
 浏览器测试需要 Node 可以解析 `playwright` 包，可使用本地安装或通过 NODE_PATH 引用现有安装。测试默认使用 Chrome，环境变量 BROWSER_CHANNEL 可指定其他已安装的 Chromium 通道。
 
-## 修改入口
+## 编辑内容
 
-- 在 `src/data/profile.ts` 更新姓名、简介、链接与代表经历。中英文内容按顺序成对维护。
-- 在 `src/page.ts` 修改语义结构，在 `src/style.css` 调整两套排版与断点。
-- 在 `src/lib/knot.ts` 修改纽结采样，在 `src/lib/engraving.ts` 修改浅色 SVG 的遮挡与线条。
-- 在 `src/client.ts` 调整主题切换、详情弹窗和 Canvas 2D 粒子投影。
-- `index.html` 为生成文件。修改源码后重新构建，避免直接编辑生成文件。
+按 [内容编辑指南](content/README.md) 修改 Markdown 和 YAML。页面、标题和项目链接在构建时自动生成。直接编辑生成的 HTML 会在下次构建时丢失。
+
+- `src/content.ts` 读取资料，`src/page.ts` 和 `src/style.css` 控制布局。
+- `src/reader.ts` 控制主题与语言切换。
+- `npm run check` 执行 TypeScript 检查。
 
 ## GitHub Pages
 
 首次发布前，在仓库的 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。推送到 `main` 后，工作流会用 Node.js 24 执行单元测试和静态构建，成功后仅将 `dist/` 部署到 Pages。也可以从 Actions → Deploy homepage 手动运行主分支。公开仓库中的源码、文档和提交历史仍可被访问。
-
-## 本轮边界
-
-当前使用 Node 原生构建、TypeScript、SVG 和 Canvas 2D。项目详情以站内弹窗展示，静态页面通过 GitHub Actions 发布。

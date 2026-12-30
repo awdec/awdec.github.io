@@ -1,5 +1,7 @@
 # awdec 个人主页
 
+[访问主页](https://awdec.github.io/)
+
 v0.1 是可离线运行的双主题首页。首次克隆后运行 `npm run build`，再用现代浏览器打开根目录的 `index.html`。所有样式、几何图形和交互脚本均已内嵌，只有主动点击 GitHub 链接时才会访问外部页面。
 
 右上角的月亮与太阳按钮切换 Scholar 和 Algorithm。初次使用跟随系统外观，之后优先使用手动选择。点击 EN 或「中」切换语言。点击项目或竞赛条目查看详情，按 Esc 退出。粒子图支持鼠标轻微转动和暂停，开启系统减少动态效果后使用静止视图。
@@ -32,4 +34,4 @@ v0.1 是可离线运行的双主题首页。首次克隆后运行 `npm run build
 
 ## 本轮边界
 
-当前使用 Node 原生构建、TypeScript、SVG 和 Canvas 2D，未接入 Astro、Three.js 或 WebGL。项目详情以站内弹窗展示。正式独立页面、简历、文章和公开部署见 [执行计划](docs/implementation-plan.md)。
+当前使用 Node 原生构建、TypeScript、SVG 和 Canvas 2D。项目详情以站内弹窗展示，静态页面通过 GitHub Actions 发布。
